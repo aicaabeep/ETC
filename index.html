@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Electron Transport Chain | Interactive</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+
+  <!-- ================= HEADER ================= -->
+
+  <header class="topbar">
+
+    <div class="brand">
+
+      <div class="brand-mark">
+        ETC
+      </div>
+
+      <div>
+        <div class="eyebrow">
+          CELLULAR RESPIRATION
+        </div>
+
+        <h1>
+          Electron Transport Chain
+        </h1>
+      </div>
+
+    </div>
+
+    <button
+      class="run-btn"
+      id="runBtn"
+    >
+      <span>▶</span>
+      Run the ETC
+    </button>
+
+  </header>
+
+
+  <main>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+      <div>
+
+        <p class="kicker">
+          OXIDATIVE PHOSPHORYLATION
+        </p>
+
+        <h2>
+          From electrons to
+          <span>ATP.</span>
+        </h2>
+
+        <p class="hero-copy">
+
+          Explore how NADH and FADH₂ deliver electrons,
+          how the electron transport chain builds a proton
+          gradient, and how ATP synthase uses that gradient
+          to produce ATP.
+
+        </p>
+
+      </div>
+
+
+      <div class="quick-facts">
+
+        <div>
+          <strong>LOCATION</strong>
+          <span>Inner mitochondrial membrane</span>
+        </div>
+
+        <div>
+          <strong>FINAL ACCEPTOR</strong>
+          <span>O₂</span>
+        </div>
+
+        <div>
+          <strong>PRODUCTS</strong>
+          <span>ATP + H₂O</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ================= WORKSPACE ================= -->
+
+    <section class="workspace">
+
+
+      <!-- ================= DIAGRAM ================= -->
+
+      <div class="diagram-card">
+
+        <div class="diagram-head">
+
+          <div>
+
+            <p class="section-label">
+              INTERACTIVE MAP
+            </p>
+
+            <h3>
+              Follow the electrons
+            </h3>
+
+          </div>
+
+          <button
+            class="reset-btn"
+            id="resetBtn"
+          >
+            Reset
+          </button>
+
+        </div>
+
+
+
+        <div
+          class="mito-diagram"
+          id="diagram"
+        >
+
+
+          <!-- INTERMEMBRANE SPACE -->
+
+          <div class="compartment intermembrane">
+
+            <span>
+              INTERMEMBRANE SPACE
+            </span>
+
+            <div
+              class="protons"
+              id="protons"
+            ></div>
+
+          </div>
+
+
+
+          <!-- INNER MEMBRANE -->
+
+          <div class="membrane">
+
+            <div class="membrane-line top"></div>
+
+
+            <!-- ELECTRON PATH -->
+
+            <div class="electron-path">
+
+
+              <!-- COMPLEX I -->
+
+              <button
+                class="complex node"
+                data-node="complex1"
+              >
+
+                <span class="node-num">
+                  I
+                </span>
+
+                <strong>
+                  Complex I
+                </strong>
+
+                <small>
+                  NADH dehydrogenase
+                </small>
+
+                <i class="pump">
+                  H⁺ pump
+                </i>
+
+              </button>
+
+
+
+              <div class="path-arrow">
+                →
+              </div>
+
+
+
+              <!-- COQ -->
+
+              <button
+                class="carrier q node"
+                data-node="coq"
+              >
+
+                <span>
+                  Q
+                </span>
+
+                <strong>
+                  CoQ
+                </strong>
+
+                <small>
+                  Ubiquinone
+                </small>
+
+              </button>
+
+
+
+              <div class="path-arrow">
+                →
+              </div>
+
+
+
+              <!-- COMPLEX III -->
+
+              <button
+                class="complex node"
+                data-node="complex3"
+              >
+
+                <span class="node-num">
+                  III
+                </span>
+
+                <strong>
+                  Complex III
+                </strong>
+
+                <small>
+                  Cytochrome bc₁
+                </small>
+
+                <i class="pump">
+                  H⁺ pump
+                </i>
+
+              </button>
+
+
+
+              <div class="path-arrow">
+                →
+              </div>
+
+
+
+              <!-- CYTOCHROME C -->
+
+              <button
+                class="carrier cyt node"
+                data-node="cytc"
+              >
+
+                <span>
+                  c
+                </span>
+
+                <strong>
+                  Cyt c
+                </strong>
+
+                <small>
+                  Electron carrier
+                </small>
+
+              </button>
+
+
+
+              <div class="path-arrow">
+                →
+              </div>
+
+
+
+              <!-- COMPLEX IV -->
+
+              <button
+                class="complex node"
+                data-node="complex4"
+              >
+
+                <span class="node-num">
+                  IV
+                </span>
+
+                <strong>
+                  Complex IV
+                </strong>
+
+                <small>
+                  Cytochrome c oxidase
+                </small>
+
+                <i class="pump">
+                  H⁺ pump
+                </i>
+
+              </button>
+
+
+
+              <div class="path-arrow">
+                →
+              </div>
+
+
+
+              <!-- OXYGEN -->
+
+              <button
+                class="oxygen node"
+                data-node="oxygen"
+              >
+
+                <span>
+                  O₂
+                </span>
+
+                <strong>
+                  Oxygen
+                </strong>
+
+                <small>
+                  Final acceptor
+                </small>
+
+              </button>
+
+            </div>
+
+
+
+            <!-- ELECTRON ANIMATION -->
+
+            <div class="electron-track">
+
+              <span class="electron e1">
+                e⁻
+              </span>
+
+              <span class="electron e2">
+                e⁻
+              </span>
+
+              <span class="electron e3">
+                e⁻
+              </span>
+
+            </div>
+
+
+
+            <!-- COMPLEX II -->
+
+            <div class="side-entry">
+
+              <button
+                class="complex node"
+                data-node="complex2"
+              >
+
+                <span class="node-num">
+                  II
+                </span>
+
+                <strong>
+                  Complex II
+                </strong>
+
+                <small>
+                  Succinate dehydrogenase
+                </small>
+
+                <i class="no-pump">
+                  No H⁺ pump
+                </i>
+
+              </button>
+
+
+              <div class="fah-badge">
+                FADH₂ → e⁻
+              </div>
+
+            </div>
+
+
+
+            <!-- MEMBRANE LINE -->
+
+            <div class="membrane-line bottom"></div>
+
+
+
+            <!-- ATP SYNTHASE -->
+
+            <button
+              class="atp-synthase node"
+              data-node="atp"
+            >
+
+              <div class="turbine">
+                ↻
+              </div>
+
+              <strong>
+                ATP Synthase
+              </strong>
+
+              <small>
+                H⁺ flow → ATP
+              </small>
+
+            </button>
+
+
+
+            <!-- ATP OUTPUT -->
+
+            <div
+              class="atp-output"
+              id="atpOutput"
+            >
+
+              <span>
+                ATP
+              </span>
+
+              <b>
+                +1
+              </b>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- MATRIX -->
+
+          <div class="compartment matrix">
+
+            <span>
+              MATRIX
+            </span>
+
+
+            <div class="substrates">
+
+              <button
+                class="input-pill"
+                data-node="nadh"
+              >
+
+                NADH
+
+                <b>
+                  → e⁻
+                </b>
+
+              </button>
+
+
+              <button
+                class="input-pill"
+                data-node="fadh"
+              >
+
+                FADH₂
+
+                <b>
+                  → e⁻
+                </b>
+
+              </button>
+
+
+              <div
+                class="product-pill"
+                id="water"
+              >
+
+                H₂O
+
+                <b>
+                  product
+                </b>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- LEGEND -->
+
+        <div class="legend">
+
+          <span>
+            <i class="dot electron-dot"></i>
+            Electrons
+          </span>
+
+          <span>
+            <i class="dot proton-dot"></i>
+            H⁺ gradient
+          </span>
+
+          <span>
+            <i class="dot energy-dot"></i>
+            ATP production
+          </span>
+
+          <span>
+            <i class="dot oxygen-dot"></i>
+            O₂ → H₂O
+          </span>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ================= INFORMATION ================= -->
+
+      <aside class="info-card">
+
+        <div class="info-top">
+
+          <div
+            class="info-icon"
+            id="infoIcon"
+          >
+            ?
+          </div>
+
+          <div>
+
+            <p class="section-label">
+              SELECTED COMPONENT
+            </p>
+
+            <h3 id="infoTitle">
+              Start exploring
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        <p id="infoText">
+
+          Click any complex, carrier, molecule,
+          or ATP synthase in the diagram.
+          The panel will explain what it does
+          and why it matters.
+
+        </p>
+
+
+        <div
+          class="info-details"
+          id="infoDetails"
+        >
+
+          <div class="detail">
+
+            <span>
+              01
+            </span>
+
+            <p>
+              Electrons move through membrane
+              protein complexes.
+            </p>
+
+          </div>
+
+
+          <div class="detail">
+
+            <span>
+              02
+            </span>
+
+            <p>
+              Complexes I, III, and IV pump H⁺
+              into the intermembrane space.
+            </p>
+
+          </div>
+
+
+          <div class="detail">
+
+            <span>
+              03
+            </span>
+
+            <p>
+              ATP synthase uses H⁺ flow to
+              phosphorylate ADP.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="tip">
+
+          <span>
+            TIP
+          </span>
+
+          Press
+          <b>Run the ETC</b>
+          to watch the process happen.
+
+        </div>
+
+      </aside>
+
+    </section>
+
+
+
+    <!-- ================= BOTTOM INFORMATION ================= -->
+
+    <section class="bottom-grid">
+
+
+      <article class="mini-card">
+
+        <p class="section-label">
+          ELECTRON ENTRY
+        </p>
+
+        <h3>
+          Two doors into the chain
+        </h3>
+
+
+        <div class="entry-row">
+
+          <span class="badge">
+            NADH
+          </span>
+
+          <div>
+
+            <strong>
+              Complex I
+            </strong>
+
+            <small>
+              Delivers electrons at the beginning
+              of the chain.
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <div class="entry-row">
+
+          <span class="badge">
+            FADH₂
+          </span>
+
+          <div>
+
+            <strong>
+              Complex II
+            </strong>
+
+            <small>
+              Enters later, so fewer H⁺ are pumped.
+            </small>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+      <article class="mini-card">
+
+        <p class="section-label">
+          PROTON MOTIVE FORCE
+        </p>
+
+        <h3>
+          The gradient stores energy
+        </h3>
+
+
+        <div class="gradient-bar">
+          <span></span>
+        </div>
+
+
+        <p class="small-copy">
+
+          Pumping H⁺ creates an electrochemical
+          gradient. H⁺ then flows back into the
+          matrix through ATP synthase.
+
+        </p>
+
+      </article>
+
+
+
+      <article class="mini-card">
+
+        <p class="section-label">
+          THE FINISH
+        </p>
+
+        <h3>
+          Oxygen closes the circuit
+        </h3>
+
+
+        <p class="small-copy">
+
+          At Complex IV, oxygen accepts electrons
+          and combines with protons to form
+          <strong>water</strong>.
+
+          Without a final electron acceptor,
+          electron flow would stop.
+
+        </p>
+
+      </article>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+      <span>
+        Electron Transport Chain • Interactive Biology
+      </span>
+
+      <span>
+        Inner mitochondrial membrane
+      </span>
+
+    </footer>
+
+  </main>
+
+
+
+  <!-- ================= COMPLETION MODAL ================= -->
+
+  <div
+    class="modal"
+    id="modal"
+    aria-hidden="true"
+  >
+
+    <div class="modal-backdrop"></div>
+
+
+    <div class="modal-box">
+
+      <button
+        class="modal-close"
+        id="modalClose"
+      >
+        ×
+      </button>
+
+
+      <p class="section-label">
+        RUN COMPLETE
+      </p>
+
+
+      <h2>
+        Electrons did their job.
+      </h2>
+
+
+      <p>
+
+        Electrons moved through the ETC,
+        protons were pumped across the membrane,
+        and the resulting gradient powered
+        ATP synthase.
+
+      </p>
+
+
+      <div class="result-row">
+
+        <div>
+          <b>e⁻</b>
+          <span>Electron flow</span>
+        </div>
+
+        <div>
+          <b>H⁺</b>
+          <span>Gradient</span>
+        </div>
+
+        <div>
+          <b>ATP</b>
+          <span>Energy currency</span>
+        </div>
+
+        <div>
+          <b>H₂O</b>
+          <span>Final product</span>
+        </div>
+
+      </div>
+
+
+      <button
+        class="run-again"
+        id="runAgain"
+      >
+        Run it again
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
